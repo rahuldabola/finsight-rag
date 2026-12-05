@@ -1,6 +1,6 @@
 """Verify each expected figure appears on at least one of its gold pages.
 
-    python -m eval.check_labels
+python -m eval.check_labels
 """
 
 from __future__ import annotations

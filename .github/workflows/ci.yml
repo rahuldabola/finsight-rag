@@ -24,6 +24,7 @@ jobs:
           cache-dependency-path: backend/requirements*.txt
       - run: pip install -r requirements-dev.txt
       - run: ruff check .
+      - run: ruff format --check .
       - run: mypy app
       - name: Tests (fail under 85% coverage)
         run: pytest

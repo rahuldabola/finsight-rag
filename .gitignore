@@ -11,3 +11,4 @@ frontend/dist/
 
 .vercel
 .env*
+.coverage

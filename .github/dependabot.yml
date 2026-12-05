@@ -26,3 +26,8 @@ updates:
     directory: /backend
     schedule:
       interval: monthly
+    ignore:
+      # Stay on 3.11: newer Pythons lack prebuilt wheels for pinned deps (numpy builds
+      # from source and the slim image has no compiler), and CI tests on 3.11.
+      - dependency-name: python
+        update-types: [version-update:semver-major, version-update:semver-minor]

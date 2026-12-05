@@ -41,7 +41,14 @@ def client(tmp_path, monkeypatch):
     seed = tmp_path / "seed"
     idx = Index(seed / "index")
     rec = ChunkRecord(
-        -1, "infosys-q1", "Infosys", "Q1 FY2027", "earnings", 2, "text", "Results",
+        -1,
+        "infosys-q1",
+        "Infosys",
+        "Q1 FY2027",
+        "earnings",
+        2,
+        "text",
+        "Results",
         "Infosys revenue for Q1 was $5,082 million, up from $4,941 million a year ago.",
     )
     idx.add_document(
@@ -202,7 +209,9 @@ def test_upload_disabled_without_admin_password(client, monkeypatch):
 
     get_settings.cache_clear()
     files = {"file": ("x.pdf", b"%PDF-1.4", "application/pdf")}
-    res = client.post("/api/documents", files=files, data={"company": "TCS", "period": "FY2026"}, headers={"X-Admin-Password": "pw"})
+    res = client.post(
+        "/api/documents", files=files, data={"company": "TCS", "period": "FY2026"}, headers={"X-Admin-Password": "pw"}
+    )
     assert res.status_code == 403
 
 

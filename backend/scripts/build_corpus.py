@@ -77,9 +77,16 @@ def main() -> None:
             html.write_text(clean_html(fetch(doc["source"])), encoding="ascii", errors="xmlcharrefreplace")
             pdf = out_dir / f"{doc['id']}.pdf"
             subprocess.run(
-                [args.chrome, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-                 f"--print-to-pdf={pdf}", html.resolve().as_uri()],
-                check=True, capture_output=True,
+                [
+                    args.chrome,
+                    "--headless=new",
+                    "--disable-gpu",
+                    "--no-pdf-header-footer",
+                    f"--print-to-pdf={pdf}",
+                    html.resolve().as_uri(),
+                ],
+                check=True,
+                capture_output=True,
             )
             print(f"{doc['id']}: {pdf.stat().st_size // 1024} KB")
 

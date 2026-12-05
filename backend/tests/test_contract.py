@@ -13,7 +13,9 @@ def check_event(event: dict) -> None:
     spec = CONTRACT["events"][event["type"]]
     keys = set(event)
     assert set(spec["required"]) <= keys, f"{event['type']} is missing {set(spec['required']) - keys}"
-    assert keys <= set(spec["required"]) | set(spec["optional"]), f"{event['type']} has extra {keys - set(spec['required']) - set(spec['optional'])}"
+    assert keys <= set(spec["required"]) | set(spec["optional"]), (
+        f"{event['type']} has extra {keys - set(spec['required']) - set(spec['optional'])}"
+    )
 
 
 def check_source(source: dict) -> None:

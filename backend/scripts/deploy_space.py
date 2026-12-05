@@ -69,18 +69,31 @@ def main() -> None:
     }.items():
         api.add_space_secret(args.space, key, value)
 
-    sha = subprocess.run(
-        ["git", "rev-parse", "HEAD"], cwd=BACKEND, capture_output=True, text=True, check=False
-    ).stdout.strip() or "local"
+    sha = (
+        subprocess.run(["git", "rev-parse", "HEAD"], cwd=BACKEND, capture_output=True, text=True, check=False).stdout.strip()
+        or "local"
+    )
     api.add_space_variable(args.space, "FINSIGHT_COMMIT", sha)
 
     # Code and Space metadata go up in a single commit, so Hugging Face builds the image once.
     # The upload goes through the Hub API, which handles the >10 MB filing PDFs (plain git push would reject them).
     with tempfile.TemporaryDirectory() as tmp:
         stage = Path(tmp) / "space"
-        shutil.copytree(BACKEND, stage, ignore=shutil.ignore_patterns(
-            "__pycache__", "*.pyc", ".pytest_cache", ".ruff_cache", ".mypy_cache", ".coverage", ".env", "tests", "live",
-        ))
+        shutil.copytree(
+            BACKEND,
+            stage,
+            ignore=shutil.ignore_patterns(
+                "__pycache__",
+                "*.pyc",
+                ".pytest_cache",
+                ".ruff_cache",
+                ".mypy_cache",
+                ".coverage",
+                ".env",
+                "tests",
+                "live",
+            ),
+        )
         (stage / "eval" / "answers.jsonl").unlink(missing_ok=True)
         (stage / "README.md").write_text(SPACE_README, encoding="utf-8")
         api.upload_folder(
