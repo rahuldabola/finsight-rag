@@ -137,7 +137,7 @@ def _source_payload(n: int, hit: Hit, index: Index) -> dict:
 def build_context(sources: list[dict]) -> str:
     parts = []
     for s in sources:
-        where = f"{s['title']}, page {s['page']}" + (f", section \"{s['section']}\"" if s["section"] else "")
+        where = f"{s['title']}, page {s['page']}" + (f', section "{s["section"]}"' if s["section"] else "")
         parts.append(f"[{s['n']}] ({where})\n{s['text']}")
     return "\n\n".join(parts)
 
@@ -179,7 +179,10 @@ def answer_events(
     # Relevance gate: when nothing retrieved is even close, don't spend an LLM
     # call inviting it to improvise an answer from unrelated passages.
     if not sources or result.best_similarity < settings.min_similarity:
-        yield {"type": "token", "text": NOT_FOUND + " The question doesn't match anything in the indexed documents closely enough."}
+        yield {
+            "type": "token",
+            "text": NOT_FOUND + " The question doesn't match anything in the indexed documents closely enough.",
+        }
         yield {"type": "done", "answered": False, "cited": [], "gated": True, "total_ms": int((time.time() - started) * 1000)}
         return
 
@@ -224,7 +227,11 @@ def answer_events(
     except (errors.APIError, llm.LLMUnavailable) as exc:
         log.exception("generation failed")
         code = getattr(exc, "code", None)
-        msg = "The language model is rate-limited right now; please retry in a minute." if code == 429 else "Answer generation failed."
+        msg = (
+            "The language model is rate-limited right now; please retry in a minute."
+            if code == 429
+            else "Answer generation failed."
+        )
         yield {"type": "error", "message": msg}
         return
 

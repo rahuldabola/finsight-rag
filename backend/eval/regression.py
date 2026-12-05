@@ -48,7 +48,9 @@ def main() -> int:
     threshold = get_settings().min_similarity
     gated = [q["question"] for q in answerable if retrieve(index, q["question"], rerank=False).best_similarity < threshold]
     blocked = sum(retrieve(index, q["question"], rerank=False).best_similarity < threshold for q in unanswerable)
-    print(f"{'ok  ' if not gated else 'FAIL'} relevance gate blocks {len(gated)} answerable, {blocked}/{len(unanswerable)} unanswerable")
+    print(
+        f"{'ok  ' if not gated else 'FAIL'} relevance gate blocks {len(gated)} answerable, {blocked}/{len(unanswerable)} unanswerable"
+    )
     failed |= bool(gated)
     for question in gated:
         print(f"     wrongly gated: {question}")

@@ -20,7 +20,9 @@ ALIASES = {
 }
 
 _QUARTER = re.compile(r"\b(q[1-4]|quarter(ly)?|earnings (release|call)|press release|guidance|sequential|qoq)\b", re.I)
-_ANNUAL = re.compile(r"\b(annual|20-f|10-k|fiscal year|full[- ]year|risk factors?|legal proceedings|subsidiaries|board of directors)\b", re.I)
+_ANNUAL = re.compile(
+    r"\b(annual|20-f|10-k|fiscal year|full[- ]year|risk factors?|legal proceedings|subsidiaries|board of directors)\b", re.I
+)
 _COMPARE = re.compile(r"\b(compare|comparison|versus|vs\.?|between|each of|both|all (four|three|two))\b", re.I)
 
 

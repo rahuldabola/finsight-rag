@@ -22,8 +22,8 @@ jobs:
 
       - name: API is healthy and serves the full corpus
         run: |
-          # --retry-all-errors: an idle Render instance can take a while to wake.
-          curl --fail --silent --show-error --retry 5 --retry-delay 10 --retry-all-errors "$API/api/health" | tee health.json
+          # --retry-all-errors: an idle Render instance can take 1-2 minutes to wake (503 meanwhile).
+          curl --fail --silent --show-error --retry 12 --retry-delay 10 --retry-all-errors "$API/api/health" | tee health.json
           jq -e '.status == "ok" and .documents == 8 and .chunks > 3000' health.json
 
       - name: Retrieval returns the Infosys Q1 revenue table

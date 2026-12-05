@@ -17,7 +17,9 @@ def index(tmp_path, monkeypatch):
     get_settings.cache_clear()
     idx = Index(tmp_path / "index")
     rec = ChunkRecord(-1, "wipro-q1", "Wipro", "Q1 FY2027", "earnings", 3, "text", "Results", "Wipro revenue was $2,600 million.")
-    idx.add_document({"id": "wipro-q1", "company": "Wipro", "title": "Wipro Q1"}, [rec], embeddings.embed_documents([rec.search_text()]))
+    idx.add_document(
+        {"id": "wipro-q1", "company": "Wipro", "title": "Wipro Q1"}, [rec], embeddings.embed_documents([rec.search_text()])
+    )
     yield idx
     get_settings.cache_clear()
 

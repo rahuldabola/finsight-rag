@@ -50,7 +50,12 @@ def _commit() -> str:
 
     FINSIGHT_COMMIT is set by scripts/deploy_space.py (Hugging Face); Railway and Render set their own for git deploys.
     """
-    sha = os.environ.get("FINSIGHT_COMMIT") or os.environ.get("RAILWAY_GIT_COMMIT_SHA") or os.environ.get("RENDER_GIT_COMMIT") or "local"
+    sha = (
+        os.environ.get("FINSIGHT_COMMIT")
+        or os.environ.get("RAILWAY_GIT_COMMIT_SHA")
+        or os.environ.get("RENDER_GIT_COMMIT")
+        or "local"
+    )
     return sha[:7]
 
 
@@ -182,7 +187,9 @@ def ask(body: AskRequest, request: Request):
             log.exception("ask failed")
             yield f"data: {json.dumps({'type': 'error', 'message': 'Something went wrong answering that.'})}\n\n"
 
-    return StreamingResponse(sse(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+    return StreamingResponse(
+        sse(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"}
+    )
 
 
 @app.post("/api/search")
@@ -259,8 +266,14 @@ async def upload_document(
     doc_id = slugify(f"{company}-{period}-{doc_type}")
     if state.index.get_document(doc_id):
         doc_id = f"{doc_id}-{uuid.uuid4().hex[:4]}"
-    doc = {"id": doc_id, "company": company, "period": period.strip(), "doc_type": doc_type,
-           "title": title.strip() or f"{company} {period} ({file.filename})", "source": "upload"}
+    doc = {
+        "id": doc_id,
+        "company": company,
+        "period": period.strip(),
+        "doc_type": doc_type,
+        "title": title.strip() or f"{company} {period} ({file.filename})",
+        "source": "upload",
+    }
 
     fd, tmp_name = tempfile.mkstemp(suffix=".pdf", dir=settings.data_dir)
     with os.fdopen(fd, "wb") as fh:  # mkstemp hands back an open descriptor; close it so the file can be moved

@@ -35,8 +35,16 @@ CONFIGS = [
     ("BM25 only", "keyword search, no query understanding", dict(mode="bm25", use_filters=False, rerank=False)),
     ("Dense only", "bge-small embeddings, cosine similarity", dict(mode="dense", use_filters=False, rerank=False)),
     ("Hybrid (RRF)", "dense + BM25 fused with Reciprocal Rank Fusion", dict(mode="hybrid", use_filters=False, rerank=False)),
-    ("Hybrid + query filters", "adds company filters with per-company fan-out", dict(mode="hybrid", use_filters=True, rerank=False)),
-    ("Hybrid + filters + rerank", "adds a MiniLM cross-encoder over the top 20 (production)", dict(mode="hybrid", use_filters=True, rerank=True)),
+    (
+        "Hybrid + query filters",
+        "adds company filters with per-company fan-out",
+        dict(mode="hybrid", use_filters=True, rerank=False),
+    ),
+    (
+        "Hybrid + filters + rerank",
+        "adds a MiniLM cross-encoder over the top 20 (production)",
+        dict(mode="hybrid", use_filters=True, rerank=True),
+    ),
 ]
 
 
@@ -72,7 +80,9 @@ def retrieval_eval(index: Index, answerable: list[dict], unanswerable: list[dict
                 "latency_ms": int(statistics.median(lat)),
             }
         )
-        print(f"{name:28s} R@5 {rows[-1]['recall_at_5']:.3f}  R@8 {rows[-1]['recall_at_8']:.3f}  MRR {rows[-1]['mrr']:.3f}  {rows[-1]['latency_ms']} ms")
+        print(
+            f"{name:28s} R@5 {rows[-1]['recall_at_5']:.3f}  R@8 {rows[-1]['recall_at_8']:.3f}  MRR {rows[-1]['mrr']:.3f}  {rows[-1]['latency_ms']} ms"
+        )
 
     # Relevance-gate calibration: best dense similarity, answerable vs not.
     sims_a = [retrieve(index, q["question"], rerank=False).best_similarity for q in answerable]
