@@ -24,7 +24,7 @@ THREADS = int(os.environ.get("FINSIGHT_ONNX_THREADS", "2"))
 # ONNX Runtime's CPU memory arena keeps the peak allocation of every batch reserved for
 # reuse. That is fast, but on a 512 MB instance the reranker's arena alone pushes the
 # process over the limit. FINSIGHT_ONNX_ARENA=0 frees buffers after each call instead.
-ONNX_OPTS = {"enable_cpu_mem_arena": os.environ.get("FINSIGHT_ONNX_ARENA", "1") != "0"}
+ONNX_ARENA = os.environ.get("FINSIGHT_ONNX_ARENA", "1") != "0"
 
 # Passages scored per ONNX call. Activation memory grows with the batch, so a
 # 512 MB instance runs with FINSIGHT_RERANK_BATCH=1; the scores do not depend on it.
@@ -39,7 +39,10 @@ def _embedder():
     from fastembed import TextEmbedding
 
     return TextEmbedding(
-        get_settings().embed_model, cache_dir=os.environ.get("FASTEMBED_CACHE_PATH"), threads=THREADS, **ONNX_OPTS
+        get_settings().embed_model,
+        cache_dir=os.environ.get("FASTEMBED_CACHE_PATH"),
+        threads=THREADS,
+        enable_cpu_mem_arena=ONNX_ARENA,
     )
 
 
@@ -48,7 +51,10 @@ def _reranker():
     from fastembed.rerank.cross_encoder import TextCrossEncoder
 
     return TextCrossEncoder(
-        get_settings().rerank_model, cache_dir=os.environ.get("FASTEMBED_CACHE_PATH"), threads=THREADS, **ONNX_OPTS
+        get_settings().rerank_model,
+        cache_dir=os.environ.get("FASTEMBED_CACHE_PATH"),
+        threads=THREADS,
+        enable_cpu_mem_arena=ONNX_ARENA,
     )
 
 
