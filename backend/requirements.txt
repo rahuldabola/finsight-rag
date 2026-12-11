@@ -1,6 +1,6 @@
 fastapi==0.165.0
 uvicorn[standard]==0.55.0
-google-genai==2.25.0
+google-genai==3.7.0
 pymupdf==1.28.2
 fastembed==0.9.1
 numpy==2.4.6
