@@ -1,8 +1,8 @@
-fastapi==0.165.0
-uvicorn[standard]==0.55.0
+fastapi==0.168.1
+uvicorn[standard]==0.57.0
 google-genai==2.25.0
 pymupdf==1.28.2
-fastembed==0.9.1
+fastembed==0.10.0
 numpy==2.4.6
 pydantic==2.14.4
 python-dotenv==1.2.4
